@@ -1,5 +1,7 @@
 # FlagSleuth
 
+[![CI](https://github.com/yeswanthreddy7560-lab/flagsleuth/actions/workflows/ci.yml/badge.svg)](https://github.com/yeswanthreddy7560-lab/flagsleuth/actions/workflows/ci.yml)
+
 **Feature-flag forensics for Flagsmith.** FlagSleuth takes a bug report and a real Flagsmith environment, reproduces the failure, runs controlled flag experiments, proves the smallest failure-inducing flag combination, and prepares a remediation that a human must approve before anything is written.
 
 Built for **WeMakeDevs x Flagsmith Toggle Wars**, Track 2: AI Agents and Feature Flags.
@@ -106,7 +108,7 @@ The recommended fix is to disable `tax_engine_v2` — the lower-risk member of t
 ### 1. Clone and configure
 
 ```powershell
-git clone <your-repo-url> flagsleuth
+git clone https://github.com/yeswanthreddy7560-lab/flagsleuth.git flagsleuth
 cd flagsleuth
 Copy-Item .env.example .env
 ```
