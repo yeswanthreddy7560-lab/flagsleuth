@@ -28,9 +28,13 @@ class Settings(BaseSettings):
     database_url: str = f"sqlite:///{(REPO_ROOT / 'flagsleuth.db').as_posix()}"
     jwt_secret: str = "dev-only-change-me"
     jwt_algorithm: str = "HS256"
+    jwt_issuer: str = "flagsleuth"
+    jwt_audience: str = "flagsleuth-api"
     access_token_expire_minutes: int = 12 * 60
 
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
+    allowed_hosts: str = ""
+    max_request_bytes: int = 1_048_576
 
     # Flagsmith server-side configuration. None of these values may reach the browser.
     flagsmith_api_url: str = "https://api.flagsmith.com"
@@ -72,6 +76,10 @@ class Settings(BaseSettings):
     @property
     def cors_origin_list(self) -> list[str]:
         return [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]
+
+    @property
+    def allowed_host_list(self) -> list[str]:
+        return [host.strip() for host in self.allowed_hosts.split(",") if host.strip()]
 
     @property
     def flagsmith_configured(self) -> bool:

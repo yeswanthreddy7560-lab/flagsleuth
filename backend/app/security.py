@@ -52,6 +52,8 @@ def create_access_token(user_id: int, role: str) -> str:
     payload: dict[str, Any] = {
         "sub": str(user_id),
         "role": role,
+        "iss": settings.jwt_issuer,
+        "aud": settings.jwt_audience,
         "iat": now,
         "exp": now + timedelta(minutes=settings.access_token_expire_minutes),
     }
@@ -64,4 +66,6 @@ def decode_access_token(token: str) -> dict[str, Any]:
         token,
         settings.jwt_secret,
         algorithms=[settings.jwt_algorithm],
+        issuer=settings.jwt_issuer,
+        audience=settings.jwt_audience,
     )

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from datetime import UTC, datetime, timedelta
+
+import jwt
 import pytest
 from fastapi.testclient import TestClient
 
@@ -180,6 +183,43 @@ def test_login_rate_limit(client: TestClient) -> None:
 
     assert statuses[:10] == [401] * 10
     assert statuses[10] == 429
+
+
+def test_token_issuer_and_audience_are_enforced(client: TestClient) -> None:
+    settings = get_settings()
+    now = datetime.now(UTC)
+    common = {
+        "sub": "1",
+        "role": "admin",
+        "iat": now,
+        "exp": now + timedelta(minutes=5),
+    }
+
+    wrong_issuer = jwt.encode(
+        {**common, "iss": "someone-else", "aud": settings.jwt_audience},
+        settings.jwt_secret,
+        algorithm=settings.jwt_algorithm,
+    )
+    wrong_audience = jwt.encode(
+        {**common, "iss": settings.jwt_issuer, "aud": "another-service"},
+        settings.jwt_secret,
+        algorithm=settings.jwt_algorithm,
+    )
+
+    for token in (wrong_issuer, wrong_audience):
+        response = client.get(
+            "/api/auth/me", headers={"Authorization": f"Bearer {token}"}
+        )
+        assert response.status_code == 401
+
+
+def test_oversized_request_body_is_rejected(client: TestClient) -> None:
+    response = client.post(
+        "/api/auth/login",
+        content=b"x" * (get_settings().max_request_bytes + 1),
+        headers={"Content-Type": "application/json"},
+    )
+    assert response.status_code == 413
 
 
 def test_openapi_does_not_expose_server_settings(client: TestClient) -> None:

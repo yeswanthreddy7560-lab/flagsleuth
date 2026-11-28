@@ -348,15 +348,19 @@ Database migrations: the demo uses SQLAlchemy `create_all` at startup. Add Alemb
 
 - **Server-side secrets only.** Flagsmith tokens and server keys are read from `.env` / environment variables and never returned by the API.
 - **No secrets in snapshots served to the browser.** The environment document's `api_key` is redacted before persistence, and the full document is never returned by an API response.
-- **Password hashing** with `hashlib.scrypt`; JWT sessions with HS256.
-- **Roles:** `admin` can decide and apply; `engineer` can investigate and read.
+- **Password hashing** with `hashlib.scrypt`; JWT sessions with HS256 plus issuer/audience validation.
+- **Roles:** `admin` can decide and apply; `engineer` can investigate and read. Authorization re-reads the user from the database.
 - **Explicit confirmation** for both approval and apply, enforced server-side.
 - **Snapshot drift check** before every write.
 - **Post-write verification and automatic rollback.**
 - **Audit log** for creation, completion, decisions, applies, rollbacks, and failures.
 - **Security headers** (`nosniff`, `DENY`, `no-referrer`, `no-store`) and a CORS allowlist.
+- **Host allowlist** via optional `ALLOWED_HOSTS`, plus a 1 MiB request body cap.
 - **Rate limiting:** login is limited to 10 attempts per minute per client; the limiter is in-process and single-instance.
 - **Production guard:** refuses synthetic demo mode and weak/default JWT secrets.
+- **Dependency audits** for Python and npm run in CI.
+
+The full component map, trust boundaries, and known limitations are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 Not included: SSO, multi-tenant organisation isolation, a shared Redis rate limiter, and fine-grained per-project RBAC. Those are listed as next steps rather than claimed.
 
