@@ -155,6 +155,14 @@ pip install -e "./backend[dev]"
 
 ### 3. Verify the live connection
 
+If you have not written the two secrets yet, this prompts for them with hidden input:
+
+```powershell
+.\.venv\Scripts\python.exe .\scripts\configure_flagsmith.py
+```
+
+Then verify the connection:
+
 ```powershell
 python .\scripts\verify_flagsmith.py
 ```
