@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(232, 85, 31, 0.08), transparent 30%),
+      radial-gradient(circle at 88% 0%, rgba(198, 239, 75, 0.16), transparent 34%),
+      linear-gradient(to right, rgba(21, 23, 15, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(21, 23, 15, 0.045) 1px, transparent 1px);
+    background-size: auto, auto, 32px 32px, 32px 32px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: #c6ef4b;
+    color: #15170f;
+  }
+
+  :focus-visible {
+    outline: 2px solid #e8551f;
+    outline-offset: 3px;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+}
+
+@layer components {
+  .dossier {
+    @apply border border-ink bg-card shadow-hard;
+  }
+
+  .dossier-sm {
+    @apply border border-ink bg-card shadow-hardSm;
+  }
+
+  .label-mono {
+    @apply font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-muted;
+  }
+
+  .btn {
+    @apply inline-flex select-none items-center justify-center gap-2 border border-ink px-4 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] transition-all duration-150 disabled:pointer-events-none disabled:opacity-45;
+  }
+
+  .btn-primary {
+    @apply btn bg-signal text-white shadow-hardSm hover:-translate-y-0.5 hover:shadow-hard active:translate-y-0 active:shadow-none;
+  }
+
+  .btn-ghost {
+    @apply btn bg-card text-ink hover:bg-acid;
+  }
+
+  .btn-dark {
+    @apply btn bg-ink text-paper hover:bg-forest;
+  }
+
+  .btn-danger {
+    @apply btn bg-rust text-white hover:bg-ink;
+  }
+
+  .field {
+    @apply w-full border border-ink bg-card px-3 py-2.5 font-mono text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-signal focus:ring-offset-0;
+  }
+
+  .stamp {
+    @apply inline-flex -rotate-2 items-center gap-1.5 border-2 border-ink px-2 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.16em];
+  }
+
+  .rule {
+    @apply border-t border-ink/20;
+  }
+
+  .dotgrid {
+    background-image: radial-gradient(rgba(21, 23, 15, 0.18) 1px, transparent 1px);
+    background-size: 12px 12px;
+  }
+
+  .table-sticky {
+    @apply sticky top-0 z-10 bg-card/95 backdrop-blur;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-rise {
+  animation: rise 0.35s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.001ms !important;
+  }
+}

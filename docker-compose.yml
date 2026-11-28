@@ -1,0 +1,65 @@
+name: flagsleuth
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: flagsleuth
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-flagsleuth-local}
+      POSTGRES_DB: flagsleuth
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U flagsleuth -d flagsleuth"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      ENVIRONMENT: production
+      DEBUG: "false"
+      DATABASE_URL: postgresql+psycopg://flagsleuth:${POSTGRES_PASSWORD:-flagsleuth-local}@db:5432/flagsleuth
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8080}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "${FRONTEND_PORT:-8080}:80"
+
+  # One-off setup: creates the local admin and the Flagsmith demo flags.
+  # docker compose --profile seed run --rm seed
+  seed:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    profiles: ["seed"]
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://flagsleuth:${POSTGRES_PASSWORD:-flagsleuth-local}@db:5432/flagsleuth
+    depends_on:
+      db:
+        condition: service_healthy
+    command: ["python", "scripts/seed_demo.py"]
+
+volumes:
+  pgdata:
