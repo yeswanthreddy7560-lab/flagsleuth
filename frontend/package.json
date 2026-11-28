@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "typecheck": "tsc -b --noEmit",
     "e2e": "playwright test",
-    "e2e:headed": "playwright test --headed"
+    "e2e:headed": "playwright test --headed",
+    "demo:record": "playwright test -c playwright.demo.config.ts"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
