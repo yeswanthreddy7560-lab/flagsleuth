@@ -284,7 +284,7 @@ From `backend/`:
 ..\.venv\Scripts\python.exe -m ruff check .
 ```
 
-The suite covers the Flagsmith client (with `respx`), snapshot hashing and redaction, the checkout oracle, SDK-based evaluation, the experiment runner, the minimiser, the API and approval flow, secret non-exposure, role enforcement, snapshot drift, and login rate limiting.
+The suite covers the Flagsmith client (with `respx`), snapshot hashing and redaction, the checkout oracle, SDK-based evaluation, the experiment runner, the minimiser, the API and approval flow, secret non-exposure, role enforcement, snapshot drift, and login rate limiting. A separate integration test drives the **non-demo** Management API path over real HTTP against an in-process mock, including capture, minimisation, approval, apply, drift rejection, and automatic rollback.
 
 The live Flagsmith test is skipped unless real credentials are configured:
 
