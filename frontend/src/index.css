@@ -14,11 +14,9 @@
   body {
     @apply bg-paper font-sans text-ink antialiased;
     background-image:
-      radial-gradient(circle at 12% 8%, rgba(232, 85, 31, 0.08), transparent 30%),
-      radial-gradient(circle at 88% 0%, rgba(198, 239, 75, 0.16), transparent 34%),
-      linear-gradient(to right, rgba(21, 23, 15, 0.045) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(21, 23, 15, 0.045) 1px, transparent 1px);
-    background-size: auto, auto, 32px 32px, 32px 32px;
+      radial-gradient(ellipse at 8% -10%, rgba(23, 88, 68, 0.14), transparent 46%),
+      radial-gradient(ellipse at 96% -8%, rgba(217, 69, 36, 0.1), transparent 36%);
+    background-attachment: fixed;
   }
 
   h1,
@@ -34,12 +32,12 @@
   }
 
   ::selection {
-    background: #c6ef4b;
-    color: #15170f;
+    background: #cbe84a;
+    color: #10201f;
   }
 
   :focus-visible {
-    outline: 2px solid #e8551f;
+    outline: 2px solid #d94524;
     outline-offset: 3px;
   }
 
@@ -53,19 +51,20 @@
 
 @layer components {
   .dossier {
-    @apply border border-ink bg-card shadow-hard;
+    @apply relative border border-line bg-card shadow-hard;
+    border-top: 3px solid #d94524;
   }
 
   .dossier-sm {
-    @apply border border-ink bg-card shadow-hardSm;
+    @apply border border-line bg-card shadow-hardSm;
   }
 
   .label-mono {
-    @apply font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-muted;
+    @apply font-mono text-[11px] font-medium tracking-[0.1em] text-muted;
   }
 
   .btn {
-    @apply inline-flex select-none items-center justify-center gap-2 border border-ink px-4 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] transition-all duration-150 disabled:pointer-events-none disabled:opacity-45;
+    @apply inline-flex select-none items-center justify-center gap-2 border border-ink px-5 py-2.5 font-sans text-[13px] font-semibold capitalize tracking-normal transition-all duration-150 disabled:pointer-events-none disabled:opacity-45;
   }
 
   .btn-primary {

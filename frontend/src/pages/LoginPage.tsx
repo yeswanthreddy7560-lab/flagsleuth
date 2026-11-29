@@ -78,12 +78,12 @@ export function LoginPage() {
 
         <div className="relative max-w-2xl py-12 lg:py-0">
           <div className="stamp border-acid text-acid">Toggle Wars / Track 2</div>
-          <h1 className="mt-6 font-display text-[clamp(3rem,7vw,5.8rem)] font-black leading-[0.9] tracking-[-0.045em]">
+          <h1 className="mt-6 font-display text-[clamp(3rem,7vw,5.8rem)] font-semibold italic leading-[0.9] tracking-[-0.045em]">
             Find the flag
             <br />
             that broke it.
           </h1>
-          <p className="mt-6 max-w-lg text-sm leading-7 text-paper/60">
+          <p className="mt-6 max-w-lg text-[15px] leading-7 text-paper/65">
             FlagSleuth treats a production failure like a case file: capture the
             real Flagsmith configuration, reproduce the bug, isolate the smallest
             failing combination, and put the evidence in front of a human before

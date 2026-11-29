@@ -29,11 +29,11 @@ export function PageHeader({
             <span className="label-mono">{kicker}</span>
             {meta}
           </div>
-          <h1 className="font-display text-4xl font-black leading-[0.98] tracking-[-0.03em] sm:text-5xl">
+          <h1 className="font-display text-[2.6rem] font-semibold italic leading-[0.98] tracking-[-0.035em] sm:text-6xl">
             {title}
           </h1>
           {description && (
-            <p className="mt-4 max-w-2xl text-sm leading-6 text-muted">
+            <p className="mt-5 max-w-2xl text-[15px] leading-7 text-muted">
               {description}
             </p>
           )}

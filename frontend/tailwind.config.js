@@ -4,31 +4,31 @@ export default {
   theme: {
     extend: {
       colors: {
-        paper: "#efe9da",
-        card: "#faf6ea",
-        ink: "#15170f",
-        muted: "#6c6a5d",
-        line: "#c9c2ae",
-        signal: "#e8551f",
-        acid: "#c6ef4b",
-        forest: "#1f513d",
-        rust: "#a63a1f",
-        amber: "#d99a1c",
-        sky: "#2f6f8f"
+        paper: "#e8e7df",
+        card: "#fbfaf6",
+        ink: "#10201f",
+        muted: "#5c6863",
+        line: "#c3c8bd",
+        signal: "#d94524",
+        acid: "#cbe84a",
+        forest: "#175844",
+        rust: "#9b3320",
+        amber: "#c98a16",
+        sky: "#2d6d86"
       },
       fontFamily: {
-        display: ["Fraunces", "Georgia", "serif"],
-        sans: ["Inter", "system-ui", "sans-serif"],
+        display: ["Newsreader", "Georgia", "serif"],
+        sans: ["DM Sans", "system-ui", "sans-serif"],
         mono: ["'IBM Plex Mono'", "ui-monospace", "monospace"]
       },
       boxShadow: {
-        hard: "5px 5px 0 0 #15170f",
-        hardSm: "3px 3px 0 0 #15170f",
-        hardSignal: "5px 5px 0 0 #e8551f"
+        hard: "4px 4px 0 0 #10201f",
+        hardSm: "2px 2px 0 0 #10201f",
+        hardSignal: "4px 4px 0 0 #d94524"
       },
       backgroundImage: {
         "paper-grid":
-          "linear-gradient(to right, rgba(21,23,15,0.055) 1px, transparent 1px), linear-gradient(to bottom, rgba(21,23,15,0.055) 1px, transparent 1px)"
+          "linear-gradient(to right, rgba(16,32,31,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(16,32,31,0.06) 1px, transparent 1px)"
       },
       backgroundSize: {
         grid: "28px 28px"
