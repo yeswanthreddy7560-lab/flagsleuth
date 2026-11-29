@@ -8,7 +8,7 @@ Built for **WeMakeDevs x Flagsmith Toggle Wars**, Track 2: AI Agents and Feature
 
 ## Demo video
 
-[Watch the walkthrough](docs/demo/flagsleuth-demo.webm) (30 seconds). The recording runs in `FLAGSLEUTH_DEMO_MODE=true`, so no credentials or production flags are exposed; the UI labels the data as synthetic throughout. The same engine drives live mode through the verified Flagsmith Management API and Python SDK, and the non-demo write path is covered by `backend/tests/test_live_path_mock.py`. A fuller narration script is in [docs/DEMO.md](docs/DEMO.md).
+[Watch the walkthrough](docs/demo/flagsleuth-demo.webm) (30 seconds). The recording runs in `FLAGSLEUTH_DEMO_MODE=true`, so no credentials or production flags are exposed; the UI labels the data as synthetic throughout. The same engine drives live mode through the verified Flagsmith Management API and Python SDK, and the non-demo write path is covered by `backend/tests/test_live_path_mock.py`. A fuller narration script is in [docs/DEMO.md](docs/DEMO.md), and the [submission packet](docs/SUBMISSION.md) contains the final checklist.
 
 ---
 
