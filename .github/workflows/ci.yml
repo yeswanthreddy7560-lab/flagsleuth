@@ -35,7 +35,7 @@ jobs:
       - name: Dependency audit
         run: |
           pip install pip-audit
-          python -m pip_audit --disable-pip
+          python -m pip_audit
 
   frontend:
     name: Frontend build
